@@ -666,9 +666,9 @@ impl Keyboard {
     pub fn test_lines(&mut self, column_mask: u16) -> u16 {
         if column_mask != self.cur_column_mask {
             let mut m = 0;
-            for col in 0..KBD_MAX_COLUMNS {
+            for (col, &mask) in self.scanout_line_masks.iter().enumerate() {
                 if (column_mask & (1 << col)) != 0 {
-                    m |= self.scanout_line_masks[col];
+                    m |= mask;
                 }
             }
             self.cur_scanout_line_mask = m;
@@ -680,9 +680,9 @@ impl Keyboard {
     pub fn test_columns(&mut self, line_mask: u16) -> u16 {
         if line_mask != self.cur_line_mask {
             let mut m = 0;
-            for line in 0..KBD_MAX_LINES {
+            for (line, &mask) in self.scanout_column_masks.iter().enumerate() {
                 if (line_mask & (1 << line)) != 0 {
-                    m |= self.scanout_column_masks[line];
+                    m |= mask;
                 }
             }
             self.cur_scanout_column_mask = m;

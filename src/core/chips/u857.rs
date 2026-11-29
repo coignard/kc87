@@ -168,9 +168,8 @@ impl U857 {
                 current_pins = self.active_edge(current_pins, chn_id);
             }
         } else if chn_id == 0 {
-            for i in 0..NUM_CHANNELS {
-                self.chn[i].int_vector =
-                    (data & INT_VECTOR_BASE_MASK) + (i as u8 * VECTOR_CHANNEL_STEP);
+            for (i, ch) in self.chn.iter_mut().enumerate() {
+                ch.int_vector = (data & INT_VECTOR_BASE_MASK) + (i as u8 * VECTOR_CHANNEL_STEP);
             }
         }
         current_pins

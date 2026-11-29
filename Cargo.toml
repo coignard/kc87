@@ -5,7 +5,7 @@ authors = [
     "René Coignard <contact@renecoignard.com>"
 ]
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.99"
 license = "GPL-3.0-or-later"
 description = "Robotron KC 87 emulator with MIDI support via PIO"
 homepage = "https://coignard.org/kc87"
@@ -18,14 +18,13 @@ exclude = [".github/*"]
 [dependencies]
 anyhow = "1.0.103"
 assert-json-diff = "2.0.2"
-chrono = "0.4.45"
 clap = { version = "4.6.1", features = ["derive"] }
 cpal = "0.18.1"
 crossbeam-channel = "0.5.15"
-filetime = "0.2.29"
 flate2 = "1.1.9"
 hex = "0.4.3"
 image = { version = "0.25.10", default-features = false, features = ["png"] }
+jiff = "1.0.3"
 lzhuf = "0.1.0"
 midir = "0.11.0"
 midly = "0.5.3"

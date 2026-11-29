@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use chrono::{Datelike, Local, Timelike};
+use jiff::ZonedDateTime;
 
 const REG_MASK: u8 = 0x0F;
 const MODE_REG: u8 = 0x0F;
@@ -53,12 +53,12 @@ impl Rtc7242x {
     }
 
     pub fn read(&self, reg: u8) -> u8 {
-        let now = Local::now();
-        let second = now.second();
-        let minute = now.minute();
-        let hour = now.hour();
-        let day = now.day();
-        let month = now.month();
+        let now = ZonedDateTime::now();
+        let second = now.second() as u32;
+        let minute = now.minute() as u32;
+        let hour = now.hour() as u32;
+        let day = now.day() as u32;
+        let month = now.month() as u32;
         let year = now.year() as u32;
 
         let value = match reg & REG_MASK {
@@ -84,7 +84,7 @@ impl Rtc7242x {
             MONTH_TENS => (month / BCD_BASE) & TENS_1BIT_MASK,
             YEAR_UNITS => year % BCD_BASE,
             YEAR_TENS => (year / BCD_BASE) % BCD_BASE,
-            WEEKDAY => now.weekday().num_days_from_sunday(),
+            WEEKDAY => now.weekday().to_sunday_zero_offset() as u32,
             MODE_REG => {
                 if self.mode12h {
                     0

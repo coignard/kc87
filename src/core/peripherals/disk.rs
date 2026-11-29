@@ -17,7 +17,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
-use std::fs::{File, OpenOptions};
+use std::fs::{File, FileTimes, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -1231,8 +1231,8 @@ fn cpm_apply_datestamp(image: &[u8], dir: &Path, params: &CpmParams) {
                     cpm_stamp_to_unix(&stamps, slot * CPM_DS_RECORD_LEN + 2 * CPM_DS_STAMP_LEN)
             {
                 let path = cpm_resolve(dir, user, &name);
-                let mtime = filetime::FileTime::from_unix_time(secs, 0);
-                let _ = filetime::set_file_mtime(&path, mtime);
+                let mtime = UNIX_EPOCH + Duration::from_secs(secs as u64);
+                let _ = std::fs::set_times(&path, FileTimes::new().set_modified(mtime));
             }
         }
         slot += 1;
